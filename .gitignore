@@ -54,3 +54,6 @@ ops/who-did-it2.ts
 ops/investigate-user.ts
 server/investigate-user.ts
 .neon
+.env
+dist/
+node_modules/
