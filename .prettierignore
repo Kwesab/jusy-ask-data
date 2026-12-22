@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+build
+*.min.js
+
+# Env and secrets (not valid JS/JSON; Prettier would fail parsing)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**!.env.example
+
+# Lockfiles (optional; uncomment if Prettier errors on them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Logs and cache
+*.log
+.cache

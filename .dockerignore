@@ -1,0 +1,16 @@
+# Keep the Docker build small and free of secrets.
+.git
+node_modules
+**/node_modules
+dist
+coverage
+screenshots
+client
+public
+.github
+.vscode
+.cursor
+*.log
+.env
+.env.*
+**/.env

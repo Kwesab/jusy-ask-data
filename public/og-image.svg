@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Billion Tech Nest  Buy Data in Seconds">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="#059669" opacity="0.18"/>
+  <circle cx="180" cy="520" r="220" fill="#f97316" opacity="0.12"/>
+  <rect x="80" y="80" width="96" height="96" rx="20" fill="#059669"/>
+  <text x="128" y="142" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffffff" text-anchor="middle">BTN</text>
+  <text x="200" y="118" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Billion Tech Nest</text>
+  <text x="200" y="158" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#d1d5db">Buy Data in Seconds</text>
+  <text x="80" y="280" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" fill="url(#accent)">MTN " Telecel " AirtelTigo</text>
+  <text x="80" y="360" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f9fafb">Instant data bundles in Ghana</text>
+  <text x="80" y="420" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#d1d5db">Secure Mobile Money " Fast delivery " 24/7 support</text>
+  <rect x="80" y="500" width="280" height="64" rx="14" fill="#059669"/>
+  <text x="220" y="542" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">billiontechnest.com</text>
+</svg>

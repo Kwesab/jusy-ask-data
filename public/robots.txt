@@ -1,0 +1,24 @@
+# Billion Tech Nest — https://billiontechnest.com
+User-agent: *
+Allow: /
+Allow: /signup
+Allow: /login
+Allow: /privacy-policy
+Allow: /terms
+Allow: /buy/
+
+# Private app areas — no indexing
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /wallet
+Disallow: /orders
+Disallow: /packages
+Disallow: /profile
+Disallow: /settings
+Disallow: /commissions
+Disallow: /agent-pricing
+Disallow: /agent-setup
+Disallow: /afa-registration
+Disallow: /api/
+
+Sitemap: https://billiontechnest.com/sitemap.xml

@@ -1,0 +1,25 @@
+---
+description: Deploy the app to production (Vercel frontend + Render API).
+globs: 
+alwaysApply: true
+---
+
+Production is **Vercel** (frontend) + **Render** (API) — not Netlify:
+
+- **Frontend** — Vercel, project root, build `npm run build:client`, output `dist/spa`, with the
+  `/api/*` rewrite in the committed `vercel.json` proxying to Render.
+- **API** — Render service running `cd backend && npm start`.
+
+Netlify was **decommissioned on 2026-09-24**. Do not deploy there again and do not re-attach the
+domain. The leftover Netlify hosting is what caused the `ERR_CERT_COMMON_NAME_INVALID` errors on
+customer phones: Netlify's edge still answers TLS on its own IPs and still presents its wildcard
+`*.netlify.app` certificate for any hostname it does not own, so every device holding the old DNS
+answer kept failing. All Netlify config (`netlify.toml`, `netlify/`, `public/_redirects`) has been
+removed from the repo — never point DNS back at Netlify.
+
+If the user asks to deploy the app: commit and push to `main` (Vercel builds from the Git commit,
+so `vercel.json` and `public/` must actually be committed), then verify
+`https://billiontechnest.com/api/ping` and a login. The full procedure — environment variables,
+DNS, the TLS runbook, keeping the Render instance awake and rollback — is in
+`docs/VERCEL_DEPLOYMENT.md`. Building in the cloud is not a reason to reach for Netlify.
+

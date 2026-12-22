@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@plugin 'tailwindcss-animate';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Fonts ── */
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ── Just Ask Data brand palette ── */
+  /* Primary blue (CTA buttons, active states) */
+  --color-brand:        hsl(221 83% 53%);   /* #2563eb */
+  --color-brand-hover:  hsl(221 83% 46%);
+  --color-brand-light:  hsl(221 83% 96%);
+
+  /* Gold accent (badges, highlights) */
+  --color-gold:         hsl(43 95% 50%);
+  --color-gold-light:   hsl(43 95% 92%);
+
+  /* Navy (sidebar, dark text) */
+  --color-navy:         hsl(222 47% 11%);
+  --color-navy-mid:     hsl(222 40% 18%);
+
+  /* Network colours */
+  --color-mtn:        hsl(43 95% 50%);
+  --color-telecel:    hsl(0 80% 50%);
+  --color-at:         hsl(221 83% 53%);
+
+  /* ── Base theme: clean white ── */
+  --color-background:          hsl(0 0% 100%);
+  --color-foreground:          hsl(222 47% 11%);
+  --color-card:                hsl(0 0% 100%);
+  --color-card-foreground:     hsl(222 47% 11%);
+  --color-popover:             hsl(0 0% 100%);
+  --color-popover-foreground:  hsl(222 47% 11%);
+  --color-primary:             hsl(221 83% 53%);
+  --color-primary-foreground:  hsl(0 0% 100%);
+  --color-secondary:           hsl(220 14% 96%);
+  --color-secondary-foreground:hsl(222 47% 11%);
+  --color-muted:               hsl(220 14% 96%);
+  --color-muted-foreground:    hsl(220 9% 46%);
+  --color-accent:              hsl(221 83% 96%);
+  --color-accent-foreground:   hsl(221 83% 40%);
+  --color-destructive:         hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border:              hsl(220 13% 91%);
+  --color-input:               hsl(220 13% 91%);
+  --color-ring:                hsl(221 83% 53%);
+
+  /* ── Sidebar ── */
+  --color-sidebar-background:        hsl(0 0% 100%);
+  --color-sidebar-foreground:        hsl(222 47% 11%);
+  --color-sidebar-accent:            hsl(221 83% 96%);
+  --color-sidebar-accent-foreground: hsl(221 83% 50%);
+  --color-sidebar-border:            hsl(220 13% 91%);
+  --color-sidebar-ring:              hsl(221 83% 53%);
+
+  /* ── Gradients ── */
+  --gradient-hero: linear-gradient(135deg, hsl(240 50% 97%) 0%, hsl(220 60% 95%) 50%, hsl(280 40% 97%) 100%);
+  --gradient-blue: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(221 83% 44%) 100%);
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= --theme(--breakpoint-sm)) { max-width: none; }
+  @media (width >= 1280px) { max-width: 1280px; }
+}
+
+/* ── Base ── */
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: hsl(0 0% 100%);
+  min-height: 100vh;
+  color: hsl(222 47% 11%);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+/* ── Button utilities ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: hsl(221 83% 53%); color: white;
+  border: none; border-radius: 8px;
+  padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-primary:hover:not(:disabled) { background: hsl(221 83% 44%); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: hsl(222 47% 11%);
+  border: 1.5px solid hsl(220 13% 85%); border-radius: 8px;
+  padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: hsl(221 83% 53%); color: hsl(221 83% 53%); }
+
+/* ── Network button styles (match reference big colored buttons) ── */
+.network-btn-mtn {
+  background: hsl(43 95% 50%); color: hsl(222 47% 11%);
+  border: none; border-radius: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+.network-btn-mtn:hover { opacity: 0.9; }
+
+.network-btn-at {
+  background: hsl(221 83% 53%); color: white;
+  border: none; border-radius: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+.network-btn-at:hover { opacity: 0.9; }
+
+.network-btn-telecel {
+  background: hsl(0 80% 50%); color: white;
+  border: none; border-radius: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+.network-btn-telecel:hover { opacity: 0.9; }
+
+/* ── Card ── */
+.card-clean {
+  background: white; border: 1px solid hsl(220 13% 91%);
+  border-radius: 12px; padding: 1.25rem;
+}
+.card-clean:hover { border-color: hsl(220 13% 82%); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+/* ── Sidebar ── */
+.sidebar-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0.75rem; border-radius: 8px;
+  color: hsl(220 9% 40%); font-size: 0.875rem; font-weight: 500;
+  cursor: pointer; transition: all 0.15s; text-decoration: none;
+}
+.sidebar-item:hover { background: hsl(220 14% 96%); color: hsl(222 47% 11%); }
+.sidebar-item.active {
+  background: hsl(221 83% 96%); color: hsl(221 83% 50%); font-weight: 600;
+}
+
+/* ── Focus ── */
+:focus-visible { outline: 2px solid hsl(221 83% 53%); outline-offset: 2px; }
+
+/* ── Scrollbars ── */
+* { scrollbar-width: thin; scrollbar-color: hsl(220 9% 80%) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(220 9% 85%); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(220 9% 70%); }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ── Fade animation ── */
+.fade-in-section { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.fade-in-section.fade-in-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .fade-in-section { opacity: 1; transform: none; transition: none; }
+}
+
+@media print { body { background: #fff !important; } }

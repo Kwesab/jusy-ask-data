@@ -1,0 +1,23 @@
+# Vercel frontend-only deploy: the Express API lives on Render
+# (proxied via the /api rewrite in vercel.json), so backend-only
+# and host-specific files are not needed in the build.
+
+# The API runs on Render, not Vercel
+backend/
+
+# Local build output (Vercel builds from source)
+dist/
+dist-ssr/
+
+# Local env files must never reach the build: .env contains developer-only
+# values (e.g. VITE_API_BASE_URL=http://localhost:3001). Vercel env vars
+# come from Project Settings instead.
+.env
+.env.local
+.env.*.local
+
+# Reports/docs are not needed at build time
+*.md
+audit-report.json
+paystack-reconcile-report.json
+refund-forensics-report.json
