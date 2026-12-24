@@ -538,7 +538,7 @@ export default function AdminCheckers() {
 
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><Upload className="w-5 h-5" /> Bulk upload</CardTitle></CardHeader>
-            <CardContent className="space-y-2">
+            <CardContent className="space-y-3">
               <div className="flex gap-2 items-center">
                 <Select value={bulkType} onValueChange={setBulkType}>
                   <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
@@ -547,16 +547,52 @@ export default function AdminCheckers() {
                     <SelectItem value="BECE">BECE</SelectItem>
                   </SelectContent>
                 </Select>
-                <span className="text-xs text-neutral-500">One code per line: SERIAL PIN (space, comma or | also works)</span>
               </div>
+
+              {/* Format hint */}
+              <div className="rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-blue-800 space-y-1">
+                <p className="font-bold">Accepted formats — paste any of these:</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                  <div className="rounded bg-white border border-blue-100 p-2 font-mono text-[11px] text-neutral-700">
+                    <p className="text-blue-600 font-bold mb-1">Voucher format (WhatsApp/PDF style):</p>
+                    <p>Voucher #1:</p>
+                    <p>  SERIAL: WGR250851475</p>
+                    <p>  PIN: 671562812596</p>
+                    <p>Voucher #2:</p>
+                    <p>  SERIAL: WGR250851476</p>
+                    <p>  PIN: 671562884261</p>
+                  </div>
+                  <div className="rounded bg-white border border-blue-100 p-2 font-mono text-[11px] text-neutral-700">
+                    <p className="text-blue-600 font-bold mb-1">Simple format (one per line):</p>
+                    <p>WGR250851475 671562812596</p>
+                    <p>WGR250851476 671562884261</p>
+                    <p className="text-neutral-400 mt-1">Also: comma, pipe or colon as separator</p>
+                  </div>
+                </div>
+              </div>
+
               <Textarea
-                rows={8}
-                placeholder={"Example:\nABC1234567 0123456789\nDEF7654321, 9876543210"}
+                rows={10}
+                placeholder={"Paste your vouchers here — either voucher format or simple SERIAL PIN format..."}
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
-                className="font-mono"
+                className="font-mono text-xs"
               />
-              <Button onClick={handleBulk} disabled={uploading}>{uploading ? "Uploading…" : "Upload codes"}</Button>
+
+              {/* Preview count */}
+              {bulkText.trim() && (
+                <p className="text-xs text-neutral-500">
+                  {/* Quick count of SERIAL: lines = number of vouchers */}
+                  Detected ~{(bulkText.match(/SERIAL\s*:/gi) || bulkText.trim().split('\n').filter(l => l.trim() && !l.match(/^voucher/i) && !l.match(/^PIN\s*:/i))).length} vouchers
+                </p>
+              )}
+
+              <Button
+                onClick={handleBulk}
+                disabled={uploading || !bulkText.trim()}
+                className="bg-blue-600 hover:bg-blue-700 text-white">
+                {uploading ? "Uploading…" : `Upload ${bulkType} codes`}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>

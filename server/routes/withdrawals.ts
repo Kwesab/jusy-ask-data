@@ -301,9 +301,11 @@ export async function getAgentWithdrawals(req: Request, res: Response) {
     }
 
     const { agentId } = req.params;
+    // For /withdrawals/my — no agentId param, use the token userId
+    const targetId = agentId || authCheck.userId;
 
     // Verify agent is accessing their own data or is admin
-    if (authCheck.userId !== agentId) {
+    if (authCheck.userId !== targetId) {
       const adminCheck = await verifyAdminAccess(req);
       if (!adminCheck.success) {
         return res.status(403).json({

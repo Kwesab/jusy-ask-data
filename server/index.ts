@@ -422,6 +422,18 @@ export async function createServer() {
   const storefrontRouter = (await import("./routes/storefront")).default;
   app.use("/api", storefrontRouter);
 
+  // Phone blocking (admin)
+  const phoneBlockingRouter = (await import("./routes/phone-blocking")).default;
+  app.use("/api/admin/blocked-phones", requireAdminRoute, phoneBlockingRouter);
+
+  // Commission transfer + payout
+  const commissionTransferRouter = (await import("./routes/commission-transfer")).default;
+  app.use("/api/commission", commissionTransferRouter);
+  app.use("/api/admin/commission", requireAdminRoute, commissionTransferRouter);
+
+  // Storefront cleanup (runs in background)
+  import("./services/storefront-cleanup").then(({ startStorefrontCleanup }) => startStorefrontCleanup()).catch(() => {});
+
   // Contact & Payment settings (super-admin only save, admin can read)
   const { getContactSettings, saveContactSettings, getPublicPaymentNumbers } = await import("./routes/contact-settings");
   app.get("/api/admin/contact-settings", requireAdminRoute, getContactSettings);
@@ -973,6 +985,8 @@ export async function createServer() {
     syncWithdrawal,
   } = await import("./routes/withdrawals");
   app.post("/api/withdrawals", createWithdrawalRequest);
+  app.post("/api/withdrawals/request", createWithdrawalRequest); // alias used by Dashboard
+  app.get("/api/withdrawals/my", getAgentWithdrawals);           // agent sees their own (uses token userId)
   app.get("/api/withdrawals/agent/:agentId", getAgentWithdrawals);
   app.get("/api/withdrawals/pending", getPendingWithdrawals);
   app.post("/api/withdrawals/:requestId/approve", approveWithdrawal);

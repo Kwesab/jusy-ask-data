@@ -487,12 +487,37 @@ function parseBulkText(type: CheckerType, text: string): { serial: string; pin: 
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => {
-      // Accept: "serial pin", "serial,pin", "serial|pin", "serial:pin"
+      // Format 1: "SERIAL PIN" or "SERIAL,PIN" or "SERIAL:PIN"
       const parts = line.split(/[\s,;|:\t]+/).filter(Boolean);
-      if (parts.length < 2) return null;
-      return { serial: parts[0].trim(), pin: parts[1].trim() };
+      if (parts.length >= 2) return { serial: parts[0].trim(), pin: parts[1].trim() };
+      return null;
     })
     .filter((x): x is { serial: string; pin: string } => !!x && !!x.serial && !!x.pin);
+}
+
+/**
+ * Parse voucher format:
+ * Voucher #1:
+ *   SERIAL: WGR250851475
+ *   PIN: 671562812596
+ */
+function parseVoucherFormat(text: string): { serial: string; pin: string }[] {
+  const results: { serial: string; pin: string }[] = [];
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let currentSerial = "";
+  let currentPin = "";
+  for (const line of lines) {
+    const serialMatch = line.match(/^SERIAL\s*:\s*(.+)$/i);
+    const pinMatch    = line.match(/^PIN\s*:\s*(.+)$/i);
+    if (serialMatch) { currentSerial = serialMatch[1].trim(); }
+    if (pinMatch)    { currentPin    = pinMatch[1].trim(); }
+    if (currentSerial && currentPin) {
+      results.push({ serial: currentSerial, pin: currentPin });
+      currentSerial = "";
+      currentPin = "";
+    }
+  }
+  return results;
 }
 
 export async function bulkAddCheckerPins(req: Request, res: Response) {
@@ -507,7 +532,9 @@ export async function bulkAddCheckerPins(req: Request, res: Response) {
       .map((it: any) => ({ serial: String(it.serial || "").trim(), pin: String(it.pin || "").trim() }))
       .filter((it: any) => it.serial && it.pin);
   } else if (typeof req.body?.text === "string") {
-    items = parseBulkText(checkerType, req.body.text);
+    // Try voucher format first (SERIAL: xxx / PIN: xxx), fall back to simple format
+    const voucherParsed = parseVoucherFormat(req.body.text);
+    items = voucherParsed.length > 0 ? voucherParsed : parseBulkText(checkerType, req.body.text);
   } else {
     return res.status(400).json({ success: false, error: "Provide items[] or text (one code per line: SERIAL PIN)" });
   }

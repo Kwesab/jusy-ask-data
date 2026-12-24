@@ -56,6 +56,8 @@ const AdminCheckers = lazy(() => import("./pages/AdminCheckers"));
 const AdminUserLookup = lazy(() => import("./pages/AdminUserLookup"));
 const AdminOwnerDashboard = lazy(() => import("./pages/AdminOwnerDashboard"));
 const AdminContactSettings = lazy(() => import("./pages/AdminContactSettings"));
+const AdminPhoneBlocking = lazy(() => import("./pages/AdminPhoneBlocking"));
+const AdminCommissionPayouts = lazy(() => import("./pages/AdminCommissionPayouts"));
 const FinanceDashboard = lazy(() => import("./pages/FinanceDashboard"));
 const SupportDashboard = lazy(() => import("./pages/SupportDashboard"));
 const AdminBroadcasts = lazy(() => import("./pages/AdminBroadcasts"));
@@ -199,6 +201,10 @@ const App = () => (
             <Route path="/admin/owner" element={<RequireSuperAdmin><AdminOwnerDashboard /></RequireSuperAdmin>} />
             {/* Contact & Payment Settings — super admin only */}
             <Route path="/admin/contact-settings" element={<RequireSuperAdmin><AdminContactSettings /></RequireSuperAdmin>} />
+            {/* Phone blocking */}
+            <Route path="/admin/phone-blocking" element={<RequireAdmin><AdminPhoneBlocking /></RequireAdmin>} />
+            {/* Commission payout requests */}
+            <Route path="/admin/commission-payouts" element={<RequireAdmin><AdminCommissionPayouts /></RequireAdmin>} />
             {/* Finance Officer — MoMo verification, reconciliation */}
             <Route path="/admin/finance" element={<RequireFinance><FinanceDashboard /></RequireFinance>} />
             {/* Customer Support — complaints + escalation */}

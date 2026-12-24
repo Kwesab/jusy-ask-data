@@ -721,6 +721,41 @@ export async function createProductionSchema(client: any) {
   // Drop yesterday's hits on every boot so abandoned keys never accumulate.
   await client.query(`DELETE FROM rate_limit_hits WHERE hit_at < NOW() - INTERVAL '1 day'`).catch(() => {});
 
+  // ── Blocked phones ────────────────────────────────────────────────────────
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS blocked_phones (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      phone VARCHAR(20) UNIQUE NOT NULL,
+      reason TEXT,
+      is_blocked BOOLEAN DEFAULT true,
+      blocked_by UUID REFERENCES users(id) ON DELETE SET NULL,
+      blocked_by_name VARCHAR(100),
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  await client.query(`CREATE INDEX IF NOT EXISTS idx_blocked_phones_phone ON blocked_phones(phone) WHERE is_blocked = true`);
+
+  // ── Commission payout requests ─────────────────────────────────────────────
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS commission_payout_requests (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      agent_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      amount DECIMAL(10,2) NOT NULL,
+      network VARCHAR(10) NOT NULL,
+      phone_number VARCHAR(20) NOT NULL,
+      note TEXT,
+      status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+      rejection_reason TEXT,
+      admin_note TEXT,
+      processed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      resolved_at TIMESTAMP
+    )
+  `);
+  await client.query(`CREATE INDEX IF NOT EXISTS idx_commission_payout_agent ON commission_payout_requests(agent_id, created_at DESC)`);
+  await client.query(`CREATE INDEX IF NOT EXISTS idx_commission_payout_status ON commission_payout_requests(status, created_at DESC)`);
+
   // ── Storefront configs ─────────────────────────────────────────────────────
   // Each agent can customise how their /buy/:username page looks.
   await client.query(`

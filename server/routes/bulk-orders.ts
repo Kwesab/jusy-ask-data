@@ -141,6 +141,17 @@ router.post("/validate", async (req: Request, res: Response) => {
         row.status = "invalid";
       }
 
+      // 1b. Phone blocking check
+      if (row.status !== "invalid") {
+        try {
+          const { isPhoneBlocked } = await import("../routes/phone-blocking");
+          if (await isPhoneBlocked(phone)) {
+            row.issues.push(`${phone} is blocked`);
+            row.status = "blocked";
+          }
+        } catch { /* non-critical */ }
+      }
+
       // 2. Duplicate within batch
       if (seenPhones.has(phone)) {
         row.issues.push("Duplicate recipient in this batch");

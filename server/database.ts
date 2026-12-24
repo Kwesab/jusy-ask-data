@@ -1369,6 +1369,44 @@ async function migrateNewColumns(client: any) {
       console.log("⚠️ user_issues migration:", issueErr.message);
     }
 
+    // ── Blocked phones + commission payout tables ─────────────────────────────
+    try {
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS blocked_phones (
+          id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+          phone VARCHAR(20) UNIQUE NOT NULL,
+          reason TEXT,
+          is_blocked BOOLEAN DEFAULT true,
+          blocked_by UUID REFERENCES users(id) ON DELETE SET NULL,
+          blocked_by_name VARCHAR(100),
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`CREATE INDEX IF NOT EXISTS idx_blocked_phones_phone ON blocked_phones(phone) WHERE is_blocked = true`);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS commission_payout_requests (
+          id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+          agent_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          amount DECIMAL(10,2) NOT NULL,
+          network VARCHAR(10) NOT NULL,
+          phone_number VARCHAR(20) NOT NULL,
+          note TEXT,
+          status VARCHAR(20) DEFAULT 'pending',
+          rejection_reason TEXT,
+          admin_note TEXT,
+          processed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          resolved_at TIMESTAMP
+        )
+      `);
+      await client.query(`CREATE INDEX IF NOT EXISTS idx_commission_payout_agent ON commission_payout_requests(agent_id, created_at DESC)`);
+      await client.query(`CREATE INDEX IF NOT EXISTS idx_commission_payout_status ON commission_payout_requests(status, created_at DESC)`);
+      console.log("✅ Blocked phones + commission payout tables verified");
+    } catch (bpErr: any) {
+      console.log("⚠️ Blocked phones/payout tables:", bpErr.message);
+    }
+
     // ── Storefront configs + referral fee columns ────────────────────────────
     try {
       await client.query(`

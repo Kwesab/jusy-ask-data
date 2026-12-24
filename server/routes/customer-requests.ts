@@ -62,9 +62,12 @@ export async function createCustomerRequest(req: Request, res: Response) {
       });
     }
 
-    // Create the request
+    // Create the request — only if payment method is Paystack do we create
+    // a pending row; for cash/manual it goes straight to pending approval.
+    // Unpaid Paystack rows older than 30 minutes are auto-deleted by a cron.
     const result = await query(
-      `INSERT INTO customer_requests (agent_id, package_id, phone_number, network, package_name, package_size, amount, status)
+      `INSERT INTO customer_requests
+         (agent_id, package_id, phone_number, network, package_name, package_size, amount, status)
        VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending')
        RETURNING id, created_at`,
       [agentId, packageId, phoneNumber, network, packageName, packageSize, amount]

@@ -45,10 +45,12 @@ const coreSections = [
   {
     title: "Core",
     items: [
-      { name: "Dashboard",      href: "/admin",         icon: LayoutDashboard },
-      { name: "Users / Agents", href: "/admin/users",   icon: Users },
-      { name: "Orders",         href: "/admin/orders",  icon: ShoppingCart },
-      { name: "Notifications",  href: "/admin/notifications", icon: Bell },
+      { name: "Dashboard",          href: "/admin",                  icon: LayoutDashboard },
+      { name: "Users / Agents",     href: "/admin/users",            icon: Users },
+      { name: "Orders",             href: "/admin/orders",           icon: ShoppingCart },
+      { name: "Commission Payouts", href: "/admin/commission-payouts",icon: DollarSign },
+      { name: "Phone Blocking",     href: "/admin/phone-blocking",   icon: Shield },
+      { name: "Notifications",      href: "/admin/notifications",    icon: Bell },
     ],
   },
   {

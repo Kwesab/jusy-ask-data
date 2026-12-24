@@ -719,6 +719,17 @@ export async function createDataOrder(req: Request, res: Response) {
       });
     }
 
+    // ── Phone blocking check ──────────────────────────────────────────────────
+    try {
+      const { isPhoneBlocked } = await import("../routes/phone-blocking");
+      if (await isPhoneBlocked(recipientPhone)) {
+        return res.status(400).json({
+          success: false,
+          error: `${recipientPhone} is blocked and cannot receive data orders. Contact support if you believe this is an error.`,
+        });
+      }
+    } catch { /* non-critical — never block an order due to blocking-check failure */ }
+
     // Determine pricing based on user role and agent-defined pricing model
     let amount = basePrice; // Default to base_price
     let commissionAmount = 0; // Commission to credit to agent
